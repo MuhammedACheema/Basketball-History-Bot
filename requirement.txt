@@ -1,0 +1,13 @@
+requests
+python-dotenv
+balldontlie
+groq
+torch
+soundfile
+qwen-tts
+yt-dlp
+moviepy
+google-api-python-client
+google-auth-httplib2
+google-auth-oauthlib
+google-genai
