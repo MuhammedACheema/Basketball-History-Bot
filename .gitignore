@@ -1,0 +1,8 @@
+.env
+client_secrets.json
+token.pickle
+highlight.mp4
+result.mp4
+output_custom_voice.wav
+__pycache__/
+*.pyc
