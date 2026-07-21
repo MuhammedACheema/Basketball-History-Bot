@@ -11,7 +11,7 @@ from qwen_tts import Qwen3TTSModel
 # for the video editing
 from yt_dlp import YoutubeDL
 # movie editing portion:
-from moviepy import VideoFileClip, TextClip, CompositeVideoClip, AudioFileClip
+from moviepy import VideoFileClip, TextClip, CompositeVideoClip, AudioFileClip, vfx
 from upload_video import upload_video
 from dotenv import load_dotenv
 import os
@@ -255,6 +255,7 @@ clip = (
     .with_volume_scaled(0.0)
     .cropped(x_center=video.w/2, width=target_width)
     .resized((1080, 1920))
+    .with_effects([vfx.MirrorX()])  # horizontal flip
 )
 
 words = script.split(' ')
@@ -281,9 +282,16 @@ final_video.write_videofile("result.mp4")
 
 
 # now time to upload the video to youtube. 
+if today.month >= 10 or today.month < 6:
+    title = f"On This Day in NBA History {today.month}/{today.day} #Shorts"
+    tags = ["NBA", "basketball", "history", "shorts", "nbahistory", "nba history"]
+else:
+    title = f"On This Day in WNBA History {today.month}/{today.day} #Shorts"
+    tags = ["WNBA", "basketball", "history", "shorts", "wnbahistory", "wnba history"]
+
 upload_video(
     file_path="result.mp4",
-    title=f"On This Day in NBA History {today.month}/{today.day}",
-    description=script,
-    tags=["NBA", "basketball", "history", "shorts", "nbahistory"],
+    title=title,
+    description=f"{script}\n\n#Shorts #NBA #Basketball #NBAHistory",
+    tags=tags,
 )
